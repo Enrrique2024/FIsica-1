@@ -11,7 +11,7 @@
 
   <style>
     :root {
-      --azul-noche: #0A1D37;
+      --azul-noche: #07105c;
       --azul-medio: #1E3A5F;
       --amarillo: #ffb700e3;
       --amarillo-claro: #FFF4D2;
@@ -27,7 +27,6 @@
       --transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
     }
 
-    /* Reset & Base */
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
     body {
@@ -40,7 +39,6 @@
       overflow-x: hidden;
     }
 
-    /* Textura sutil */
     body::before {
       content: '';
       position: fixed;
@@ -83,7 +81,7 @@
       align-items: center;
       gap: 0.75rem;
       text-decoration: none;
-      color: white;
+      color: rgb(255, 255, 255);
     }
 
     .logo {
@@ -289,7 +287,6 @@
       font-size: 0.95rem;
     }
 
-    /* SVG Mejorado */
     .svg-door .hinge { fill: #E2E8F0; stroke: #94A3B8; stroke-width: 1.5; }
     .svg-door .door-face { fill: #FBFCFD; stroke: #CBD5E1; stroke-width: 1.5; }
     .svg-wheel .rim { fill: #FFFFFF; stroke: #94A3B8; stroke-width: 2; }
@@ -343,7 +340,6 @@
       z-index: 10;
     }
 
-    /* Controles */
     .controls {
       display: flex;
       justify-content: center;
@@ -405,7 +401,6 @@
       opacity: 0.2;
     }
 
-    /* Slider */
     .speed {
       display: flex;
       align-items: center;
@@ -438,7 +433,6 @@
       min-width: 60px;
     }
 
-    /* FOOTER - AL FINAL, NO FIJO */
     .site-footer {
       margin-top: 4rem;
       padding: 3rem 0 2rem;
@@ -501,7 +495,6 @@
       margin-top: 1rem;
     }
 
-    /* Responsive */
     @media (max-width: 900px) {
       .hero { padding: 2rem; margin-top: 90px; }
       .intro h2 { font-size: 1.8rem; }
@@ -516,26 +509,10 @@
       input[type="range"] { width: 100%; }
       .authors { flex-direction: column; gap: 0.5rem; }
     }
-
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after {
-        animation-duration: 0.01ms !important;
-        animation-iteration-count: 1 !important;
-        transition-duration: 0.01ms !important;
-      }
-    }
   </style>
 </head>
 <body>
 
-  <!--
-    HEADER
-    - Contiene la marca, logo y la navegación principal.
-    - Está fijo en la parte superior para acceso rápido a secciones.
-    - Mantener role="banner" para accesibilidad.
-  -->
-
-  <!-- HEADER -->
   <header class="site-header" role="banner">
     <div class="wrap header-inner">
       <a href="#" class="brand">
@@ -554,6 +531,7 @@
         <a href="#definicion">Definición</a>
         <a href="#teoria">Teoría</a>
         <a href="#ejemplos-estaticos">Ejemplos</a>
+        <a href="#calculadora-grafico">Calculadora</a>
         <a href="#ejemplo-dinamico">Dinámico</a>
       </nav>
     </div>
@@ -563,29 +541,17 @@
     <section class="hero">
       <div class="intro">
         <h2 id="hero-title">Movimiento de Rotación del Cuerpo Rígido</h2>
-        <p>En este recurso ampliado encontrarás teoría, fórmulas, ejemplos resueltos con números reales y una simulación interactiva. Se usan unidades cotidianas: kg, cm, rpm, N, N·m, grados.</p>
+        <p>En este recurso ampliado encontrarás teoría, fórmulas, ejemplos resueltos con números reales, una calculadora interactiva y una simulación dinámica. Se usan unidades cotidianas: kg, cm, rpm, N, N·m, grados.</p>
       </div>
 
       <div class="sections">
 
-        <!--
-          Sección: Definición
-          - Objetivo: explicar de forma clara qué es el movimiento de rotación
-            del cuerpo rígido para estudiantes y docentes.
-          - Contenido estático, sin scripting asociado.
-        -->
         <!-- Definición -->
         <section id="definicion" class="card">
           <h3>Definición</h3>
           <p>El movimiento de rotación del cuerpo rígido se produce cuando todos los puntos del cuerpo describen trayectorias circulares alrededor de un eje común. Aquí se presenta la descripción en términos de magnitudes angulares y su relación con la cinemática y dinámica lineal.</p>
         </section>
 
-        <!--
-          Sección: Teoría ampliada
-          - Incluye fórmulas clave y definiciones matemáticas.
-          - Diseñada para referencia rápida; las ecuaciones están en bloque
-            con estilo monoespaciado para legibilidad.
-        -->
         <!-- Teoría -->
         <section id="teoria" class="card">
           <h3>Teoría ampliada</h3>
@@ -607,17 +573,11 @@
           </div>
         </section>
 
-        <!--
-          Sección: Ejemplos aplicados — Estáticos
-          - Contiene diagramas SVG y ejemplos resueltos paso a paso.
-          - Cada artículo es autónomo y accesible (atributos aria donde aplica).
-        -->
         <!-- Ejemplos Estáticos -->
         <section id="ejemplos-estaticos" class="card">
           <h3>Ejemplos aplicados — Soluciones paso a paso</h3>
 
           <div class="examples">
-            <!-- Puerta -->
             <article class="diagram">
               <h4>Ejemplo 1 — Puerta girando sobre sus bisagras</h4>
               <svg class="svg-door" viewBox="0 0 320 200" role="img" aria-labelledby="door-svg-title">
@@ -642,7 +602,6 @@
               </figcaption>
             </article>
 
-            <!-- Rueda -->
             <article class="diagram">
               <h4>Ejemplo 2 — Rueda de bicicleta</h4>
               <svg class="svg-wheel" viewBox="0 0 320 200" role="img">
@@ -667,17 +626,48 @@
           </div>
         </section>
 
-        <!--
-          Sección: Ejemplo Dinámico — Simulación interactiva
-          - Controles: iniciar/detener, invertir dirección, restablecer y slider
-            para rpm.
-          - Interactividad implementada con requestAnimationFrame para
-            animación suave y low-overhead.
-        -->
-        <!-- Simulación -->
+        <!-- Calculadora SIN GRÁFICO -->
+        <section id="calculadora-grafico" class="card">
+          <h3>Calculadora Interactiva</h3>
+          <p style="color:var(--muted); margin-bottom: 1rem;">Ingresa los datos y presiona <strong>Calcular Velocidad</strong>.</p>
+
+          <div class="interactive">
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; margin-bottom: 1.5rem;">
+              <div>
+                <label for="masa">Masa (kg):</label>
+                <input id="masa" type="number" value="5" min="0.1" step="0.1" style="width:100%; padding:0.5rem; border-radius:8px; border:1px solid #cbd5e1;">
+              </div>
+              <div>
+                <label for="radio">Radio (cm):</label>
+                <input id="radio" type="number" value="30" min="1" step="1" style="width:100%; padding:0.5rem; border-radius:8px; border:1px solid #cbd5e1;">
+              </div>
+              <div>
+                <label for="torque">Torque (N·cm):</label>
+                <input id="torque" type="number" value="900" min="0" step="10" style="width:100%; padding:0.5rem; border-radius:8px; border:1px solid #cbd5e1;">
+              </div>
+              <div>
+                <label for="tiempo">Tiempo (s):</label>
+                <input id="tiempo" type="number" value="2" min="0.1" step="0.1" style="width:100%; padding:0.5rem; border-radius:8px; border:1px solid #cbd5e1;">
+              </div>
+            </div>
+
+            <div class="controls">
+              <button id="calcularBtn" class="btn btn-primary">Calcular Velocidad</button>
+            </div>
+
+            <div style="background:var(--gris-claro); padding:1rem; border-radius:var(--radius-sm); margin-top:1rem; font-family:'JetBrains Mono', monospace; font-size:0.9rem; text-align:left;">
+              <div id="pasos" style="color:var(--muted);"></div>
+              <div style="margin-top:0.75rem; color:var(--azul-noche); font-weight:600;">
+                <span>ω final: <span id="omegaFinal">0</span> rad/s → <span id="rpmFinal">0</span> rpm</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Simulación con GRÁFICO MINIMALISTA (SIN EJES) -->
         <section id="ejemplo-dinamico" class="card">
           <h3>Ejemplo Dinámico — Simulación interactiva</h3>
-          <p style="color:var(--muted); margin-bottom: 1rem;">Presiona <strong>Iniciar rotación</strong> para activar la simulación.</p>
+          <p style="color:var(--muted); margin-bottom: 1rem;">Controla la rotación y observa el gráfico de velocidad en tiempo real.</p>
 
           <div class="interactive">
             <div class="display-area">
@@ -698,9 +688,8 @@
               <output id="speedOut">60 rpm</output>
             </div>
 
-            <p style="margin-top: 1rem; font-size: 0.9rem; color: var(--muted);">
-              1 rpm = 2π/60 rad/s. Observa cómo cambia la velocidad visual con los rpm.
-            </p>
+            <!-- GRÁFICO ELIMINADO: 'Velocidad angular (rpm) vs tiempo (s)' -->
+            <!-- Por solicitud del autor se eliminó el canvas y el dibujo asociado. -->
           </div>
         </section>
 
@@ -708,7 +697,6 @@
     </section>
   </main>
 
-  <!-- FOOTER AL FINAL -->
   <footer class="site-footer" role="contentinfo">
     <div class="wrap footer-inner">
       <div class="footer-logo">
@@ -718,23 +706,18 @@
         </svg>
       </div>
       <h3 class="footer-title">Recurso Didáctico Educativo</h3>
-      <h4>UNIVERSIDAD NACIONAL DE INGENERIA DE NICARAGUA</h4>
+      <h4>UNIVERSIDAD NACIONAL DE INGENIERIA DE NICARAGUA</h4>
       <div class="authors">
         <span class="author">Jairo Sánchez Potosme</span>
         <span class="author">Zahid Esquivel Lainez</span>
         <span class="author">Ixel Ramírez Pérez</span>
       </div>
-      <p class="copyright">© 2025. LIBRE DOMINIO PUBLICO.</p>
+      <p class="copyright">© 2025. DERECHOS RESERVADOS.</p>
     </div>
   </footer>
 
   <script>
-    /*
-      Scroll reveal
-      - Observador de intersección (IntersectionObserver) que aplica la clase
-        'revealed' a las tarjetas (.card) cuando entran en la vista.
-      - Mejora la experiencia visual sin afectar el flujo del documento.
-    */
+    // === SCROLL REVEAL ===
     const cards = document.querySelectorAll('.card');
     const observer = new IntersectionObserver((entries) => {
       entries.forEach((entry, i) => {
@@ -746,47 +729,118 @@
     }, { threshold: 0.15 });
     cards.forEach(card => observer.observe(card));
 
-    /*
-      Simulación interactiva del rotor
-      - Estado: angle, running, direction, animId, lastTime
-      - Funciones principales:
-        * rpmToRadSec(rpm): convierte rpm a rad/s
-        * animate(timestamp): bucle de animación basado en requestAnimationFrame
-        * start() / stop(): control de ejecución
-      - Event listeners para botones y slider proporcionan accesibilidad
-        básica (teclado) y control por usuario.
-    */
-    const rotor = document.getElementById('rotor');
-    const toggleBtn = document.getElementById('toggleBtn');
-    const reverseBtn = document.getElementById('reverseBtn');
-    const resetBtn = document.getElementById('resetBtn');
-    const speedRange = document.getElementById('speedRange');
-    const speedOut = document.getElementById('speedOut');
+    // === ROTOR SIMULATION + GRÁFICO MINIMALISTA ===
+  const rotor = document.getElementById('rotor');
+  const toggleBtn = document.getElementById('toggleBtn');
+  const reverseBtn = document.getElementById('reverseBtn');
+  const resetBtn = document.getElementById('resetBtn');
+  const speedRange = document.getElementById('speedRange');
+  const speedOut = document.getElementById('speedOut');
 
-    let angle = 0, running = false, direction = 1, animId = null, lastTime = null;
+  let angle = 0, running = false, direction = 1, animId = null, lastTime = null;
 
     function rpmToRadSec(rpm) { return rpm * (2 * Math.PI) / 60; }
 
     function animate(timestamp) {
       if (!lastTime) lastTime = timestamp;
+
       const dt = (timestamp - lastTime) / 1000;
       lastTime = timestamp;
+
       const omega = rpmToRadSec(speedRange.value) * direction;
       angle += omega * dt;
       rotor.style.transform = `rotate(${angle * 180 / Math.PI}deg)`;
       animId = requestAnimationFrame(animate);
     }
 
-    function start() { if (running) return; running = true; toggleBtn.textContent = 'Detener'; lastTime = null; animId = requestAnimationFrame(animate); }
-    function stop() { if (!running) return; running = false; toggleBtn.textContent = 'Iniciar rotación'; cancelAnimationFrame(animId); }
+    function start() {
+      if (running) return;
+      running = true;
+      toggleBtn.textContent = 'Detener';
+      lastTime = null;
+      animId = requestAnimationFrame(animate);
+    }
+
+    function stop() {
+      if (!running) return;
+      running = false;
+      toggleBtn.textContent = 'Iniciar rotación';
+      cancelAnimationFrame(animId);
+    }
+
+    function reset() {
+      stop();
+      angle = 0;
+      rotor.style.transform = 'rotate(0deg)';
+      direction = 1;
+      speedRange.value = 60;
+      speedOut.textContent = '60 rpm';
+    }
 
     toggleBtn.addEventListener('click', () => running ? stop() : start());
     reverseBtn.addEventListener('click', () => direction *= -1);
-  resetBtn.addEventListener('click', () => { stop(); angle = 0; rotor.style.transform = 'rotate(0deg)'; direction = 1; });
+    resetBtn.addEventListener('click', reset);
     speedRange.addEventListener('input', () => speedOut.textContent = `${speedRange.value} rpm`);
-    rotor.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); running ? stop() : start(); } });
+    rotor.addEventListener('keydown', e => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        running ? stop() : start();
+      }
+    });
 
+    // Inicializar
     speedOut.textContent = `${speedRange.value} rpm`;
+
+    // === CALCULADORA SIN GRÁFICO ===
+    const masaInput = document.getElementById('masa');
+    const radioInput = document.getElementById('radio');
+    const torqueInput = document.getElementById('torque');
+    const tiempoInput = document.getElementById('tiempo');
+    const calcularBtn = document.getElementById('calcularBtn');
+    const pasosDiv = document.getElementById('pasos');
+    const omegaFinalSpan = document.getElementById('omegaFinal');
+    const rpmFinalSpan = document.getElementById('rpmFinal');
+
+    function cmToM(cm) { return cm / 100; }
+    function calcularI(m, r_cm) {
+      const r = cmToM(r_cm);
+      return 0.5 * m * r * r;
+    }
+
+    function mostrarPasos() {
+      const m = parseFloat(masaInput.value);
+      const r_cm = parseFloat(radioInput.value);
+      const tau_Ncm = parseFloat(torqueInput.value);
+      const t = parseFloat(tiempoInput.value);
+
+      const r = cmToM(r_cm);
+      const tau = tau_Ncm / 100;
+      const I = calcularI(m, r_cm);
+      const alpha = I > 0 ? tau / I : 0;
+      const omega = alpha * t;
+      const rpm = omega * 60 / (2 * Math.PI);
+
+      const pasos = [
+        `1. Radio: r = ${r_cm} cm = ${r.toFixed(3)} m`,
+        `2. Torque: τ = ${tau_Ncm} N·cm = ${tau.toFixed(3)} N·m`,
+        `3. I = ½ × ${m} × (${r.toFixed(3)})² = ${I.toFixed(4)} kg·m²`,
+        `4. α = ${tau.toFixed(3)} / ${I.toFixed(4)} = ${alpha.toFixed(2)} rad/s²`,
+        `5. ω = ${alpha.toFixed(2)} × ${t} = ${omega.toFixed(2)} rad/s`,
+        `6. rpm = ${omega.toFixed(2)} × 9.549 = <strong>${rpm.toFixed(1)}</strong>`
+      ];
+
+      pasosDiv.innerHTML = pasos.map(p => `<div style="margin:0.3rem 0; padding-left:0.5rem; border-left:2px solid var(--amarillo);">${p}</div>`).join('');
+      omegaFinalSpan.textContent = omega.toFixed(2);
+      rpmFinalSpan.textContent = rpm.toFixed(1);
+    }
+
+    calcularBtn.addEventListener('click', mostrarPasos);
+    [masaInput, radioInput, torqueInput, tiempoInput].forEach(input => {
+      input.addEventListener('input', mostrarPasos);
+    });
+
+    // Inicializar calculadora
+    mostrarPasos();
   </script>
 </body>
 </html>
